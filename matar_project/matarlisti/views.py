@@ -1,4 +1,4 @@
-from django.http import Http404, HttpResponse
+from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
@@ -101,7 +101,7 @@ def matarlisti(request, start=0, amount=20):
 def place_detail(request, stad_id):
     results = fetch_stad(stad_id)
     if not results:
-        raise Http404("Place not found")
+        return HttpResponse("Place not found", status=404)
     return render(request, 'place.html', {'stadur': results[0]})
 
 def userlist(request):
