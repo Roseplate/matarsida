@@ -2,31 +2,66 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import fetch_users, fetch_matarlisti, fetch_stadir, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
+from .services.supabase_service import get_users, get_matarlisti, get_stadir, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
 import re
 from django.core.validators import validate_email
 
+# Views
+def default(request):
+    return redirect("matarlisti")
 
-'''
-fetch_users: Fetches all users in the users table in the database
+def matarlisti(request, start=0, amount=20):
+    stadir = get_stadir(start, amount)
+    return render(request, 'index.html', {'stadir': stadir})
 
-fetch_matarlisti: "WIP" fetches all restaurants in the matarsidur table
+def history(request):
+    return render(request, "history.html")
 
-fetch_stad: "WIP" fetches a single restaurant based on id. Takes one argument which is the id
-Example: posts/<int:post_id>/
-'''
+def profile(request):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
 
-def upload_image(request, stad_id):
-    if request.method == "POST" and 'image' in request.FILES:
-        upload_matarsidur_image(stad_id, request.FILES['image'])
-        return redirect('restaurantlist')
-    return render(request, 'upload_image.html', {'stad_id': stad_id})
-'''
-# Login / Register
-'''
+    user = get_user_by_id(user_id)
+    if user is None:
+        # failsafe is user was deleted for some reason and the session still exists
+        request.session.flush()
+        return redirect('login')
+    return render(request, 'profile.html', {'user': user})
+  
+def friends(request):
+    friends = fetch_users()
+    return render(request, "friends.html", {'friends': friends})
+
+
+
+# Login Stuff
+def login(request):
+    if request.method != "POST":
+        return render(request, "login.html")
+    
+    user = auth_user(request.POST.get('username', '').strip(),
+                     request.POST.get('password', ''))
+
+    if user is None:
+        return render(request, "partials/form_message.html",
+                      {"errors": ["Wrong Username or Password."]})
+
+    request.session.cycle_key() # creates a new session id on login to prevent session fixation
+    request.session['user_id'] = user['id']
+    request.session['username'] = user['username']
+    response = HttpResponse()
+    response["HX-Redirect"] = reverse("login")
+    return response
+
+@require_POST
+def logout(request):
+    request.session.flush()
+    return redirect('matarlisti')  
+
 def register(request):
     '''
     just creates the user with a hashed password
@@ -73,68 +108,6 @@ def register(request):
     return render(request, "partials/form_message.html",
             {"success": f"User '{username}' created. You can now log in."})
 
-def check_username(request):
-    '''
-    htmx live check is on while typing in the username field :D
-    '''
-    username = request.GET.get('username', "").strip()
-    if not username:
-        return HttpResponse("")
-    if get_user_by_username(username):
-        return HttpResponse('<span class="text-red-700">Username Taken</span>')
-    return HttpResponse('<span class="text-green-700">Username Available</span>')
-
-def check_telnum(request):
-    telnum = request.GET.get('phone', '').strip()
-    if not telnum:
-        return HttpResponse("")
-    owner = get_user_by_telnum(telnum)
-    if owner and owner['id'] != request.session.get('user_id'):
-        return HttpResponse('<span class="text-red-700">Phone Number Taken</span>')
-    return HttpResponse('<span class="text-green-700">Phone Number Available</span>')
-
-def check_email(request):
-    email = request.GET.get('email', '').strip()
-    if not email:
-        return HttpResponse("")
-    owner = get_user_by_email(email)
-    if owner and owner['id'] != request.session.get('user_id'):
-        return HttpResponse('<span class="text-red-700">Email Taken</span>')
-    return HttpResponse('<span class="text-green-700">Email Available</span>')
-
-
-def login_view(request):
-    if request.method != "POST":
-        return render(request, "login.html")
-    
-    user = auth_user(request.POST.get('username', '').strip(),
-                     request.POST.get('password', ''))
-
-    if user is None:
-        return render(request, "partials/form_message.html",
-                      {"errors": ["Wrong Username or Password."]})
-
-    request.session.cycle_key() # creates a new session id on login to prevent session fixation
-    request.session['user_id'] = user['id']
-    request.session['username'] = user['username']
-    response = HttpResponse()
-    response["HX-Redirect"] = reverse("login")
-    return response
-'''
-# profile stuff
-'''
-def profile(request):
-    user_id = request.session.get('user_id')
-    if not user_id:
-        return redirect('login')
-
-    user = get_user_by_id(user_id)
-    if user is None:
-        # failsafe is user was deleted for some reason and the session still exists
-        request.session.flush()
-        return redirect('login')
-
-    return render(request, 'profile.html', {'user': user})
 
 def edit_profile(request):
     user_id = request.session.get('user_id')
@@ -211,27 +184,10 @@ def change_password_view(request):
     update_password(user_id, new_password)
     return render(request, "partials/form_message.html",
                   {"success": "Password changed."})
-# Create your views here.
-def default(request):
-    return redirect("matarlisti")
 
-def matarlisti(request, start=0, amount=20):
-    stadir = fetch_stadir(start, amount)
-    return render(request, 'index.html', {'stadir': stadir})
-
-def userlist(request):
-    users = fetch_users()
-    return render(request, 'userlist.html', {'users': users})
-
-def restaurantlist(request):
-    matarlisti = fetch_matarlisti()
-    return render(request, 'restaurantlist.html', {'matarlisti' : matarlisti})
-
-'''
-# modal's
-'''
+# HTMX
 def menubutton(request):
-    return render(request, 'partials/modal.html')
+    return render(request, 'partials/menu_button_modal.html')
 
 def edit_password_button(request):
     return render(request, 'partials/edit_password_modal.html')
@@ -239,10 +195,46 @@ def edit_password_button(request):
 def edit_profile_button(request):
     return render(request, 'partials/edit_profile_modal.html')
 
+def check_username(request):
+    username = request.GET.get('username', "").strip()
+    if not username:
+        return HttpResponse("")
+    if get_user_by_username(username):
+        return HttpResponse('<span class="text-red-700">Username Taken</span>')
+    return HttpResponse('<span class="text-green-700">Username Available</span>')
+
+def check_telnum(request):
+    telnum = request.GET.get('phone', '').strip()
+    if not telnum:
+        return HttpResponse("")
+    owner = get_user_by_telnum(telnum)
+    if owner and owner['id'] != request.session.get('user_id'):
+        return HttpResponse('<span class="text-red-700">Phone Number Taken</span>')
+    return HttpResponse('<span class="text-green-700">Phone Number Available</span>')
+
+def check_email(request):
+    email = request.GET.get('email', '').strip()
+    if not email:
+        return HttpResponse("")
+    owner = get_user_by_email(email)
+    if owner and owner['id'] != request.session.get('user_id'):
+        return HttpResponse('<span class="text-red-700">Email Taken</span>')
+    return HttpResponse('<span class="text-green-700">Email Available</span>')
+
 def delete(request):
     return HttpResponse()
 
-@require_POST
-def logout_view(request):
-    request.session.flush()
-    return redirect('login')
+# Dev
+def upload_image(request, stad_id):
+    if request.method == "POST" and 'image' in request.FILES:
+        upload_matarsidur_image(stad_id, request.FILES['image'])
+        return redirect('restaurantlist')
+    return render(request, 'dev/upload_image.html', {'stad_id': stad_id})
+
+def userlist(request):
+    users = get_users()
+    return render(request, 'dev/userlist.html', {'users': users})
+
+def restaurantlist(request):
+    matarlisti = get_matarlisti()
+    return render(request, 'dev/restaurantlist.html', {'matarlisti' : matarlisti})
