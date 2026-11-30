@@ -12,13 +12,23 @@ urlpatterns = [
     path('profile/', views.profile, name="profile"),
 
     path('history/', views.history, name="history"),
+  
+    path('friends/', views.friends, name="friends"),
 
     # Login/sign up and that stuff
-    path('register/', views.register, name='register'),
-    path('register/check-username/', views.check_username, name='check_username'),
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),
-    path('friends/', views.friends, name="friends"),
+    path('register/', views.register, name='register'),
+    path('register/check-username/', views.check_username, name='check_username'),
+    path('register/check-telnum/', views.check_telnum, name='check_telnum'),
+    path('register/check-email', views.check_email, name='check_email'),
+  
+    #edit profile/password
+    path('profile/edit/', views.edit_profile, name='edit_profile'),
+    path('profile/password/', views.change_password, name='change_password'),
+
+    path('htmx/profile-edit-button', views.edit_profile_button, name="edit_profile_button"),
+    path('htmx/password-change-button', views.edit_password_button, name="edit_password_button"),
 
     path('htmx/button/', views.menubutton, name="menubutton"),
     path('htmx/remove/', views.delete, name="remove"),
