@@ -6,10 +6,10 @@
         <article class="flex flex-col items-center justify-center pb-4">
             <h1 class="text-2xl font-bold text-center">{{ stadur.name }}</h1>
             {% if stadur.img %}
-                <img class="w-full h-full object-cover rounded mt-4 mr-4" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
+                <img class="w-full h-full object-cover rounded sm:w-1/2" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
             {% endif %}
         </article>
-        <article class="font-serif">
+        <article>
             <h1 class="text-xl font-bold">About</h1>
             <p>{{ stadur.description }}</p>
         </article>
