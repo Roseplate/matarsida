@@ -33,10 +33,8 @@ def profile(request):
     return render(request, 'profile.html', {'user': user})
   
 def friends(request):
-    friends = fetch_users()
+    friends = get_users()
     return render(request, "friends.html", {'friends': friends})
-
-
 
 # Login Stuff
 def login(request):
@@ -151,7 +149,7 @@ def edit_profile(request):
     response["HX-Refresh"] = "true"
     return response
 
-def change_password_view(request):
+def change_password(request):
     user_id = request.session.get('user_id')
     if not user_id:
         response = HttpResponse()

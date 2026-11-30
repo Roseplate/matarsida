@@ -16,8 +16,8 @@ urlpatterns = [
     path('friends/', views.friends, name="friends"),
 
     # Login/sign up and that stuff
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.logout_view, name='logout'),
+    path('login/', views.login, name='login'),
+    path('logout/', views.logout, name='logout'),
     path('register/', views.register, name='register'),
     path('register/check-username/', views.check_username, name='check_username'),
     path('register/check-telnum/', views.check_telnum, name='check_telnum'),
@@ -25,7 +25,7 @@ urlpatterns = [
   
     #edit profile/password
     path('profile/edit/', views.edit_profile, name='edit_profile'),
-    path('profile/password/', views.change_password_view, name='change_password'),
+    path('profile/password/', views.change_password, name='change_password'),
 
     path('htmx/profile-edit-button', views.edit_profile_button, name="edit_profile_button"),
     path('htmx/password-change-button', views.edit_password_button, name="edit_password_button"),
