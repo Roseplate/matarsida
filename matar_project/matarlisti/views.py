@@ -52,7 +52,7 @@ def login(request):
     request.session['user_id'] = user['id']
     request.session['username'] = user['username']
     response = HttpResponse()
-    response["HX-Redirect"] = reverse("login")
+    response["HX-Redirect"] = reverse("matarlisti")
     return response
 
 @require_POST
