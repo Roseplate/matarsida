@@ -2,8 +2,9 @@
 <body class="p-4 bg-orange-50 text-stone-900">
     {% include "partials/header.html" %}
     <main class="p-4 pb-28">
-        <p class="text-3xl font-bold">Staðir</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 p-4">
+        <h1 class="mb-4 text-3xl font-bold">Staðir</h1>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {% for stadur in stadir %}
                 {% include "partials/place_component.html" with stadur=stadur %}
             {% endfor %}
