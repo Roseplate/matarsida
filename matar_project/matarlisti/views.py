@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import get_users, get_matarlisti, get_stadir, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
+from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
@@ -36,6 +36,12 @@ def friends(request):
     friends = get_users()
     return render(request, "friends.html", {'friends': friends})
 
+def place_detail(request, stad_id):
+    results = get_stad(stad_id)
+    if not results:
+        return HttpResponse("Place not found", status=404)
+    return render(request, 'place.html', {'stadur': results[0]})
+  
 # Login Stuff
 def login(request):
     if request.method != "POST":
@@ -175,7 +181,6 @@ def change_password(request):
             validate_password(new_password)
         except ValidationError as e:
             errors.extend(e.messages)
-
     if errors:
         return render(request, "partials/form_message.html", {"errors": errors})
 
