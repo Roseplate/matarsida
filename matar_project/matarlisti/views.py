@@ -42,7 +42,7 @@ def friends(request):
     friends = get_users()
     return render(request, "friends.html", {'friends': friends})
 
-def place_detail(request, stad_id):
+def place(request, stad_id):
     results = get_stad(stad_id)
     if not results:
         return HttpResponse("Place not found", status=404)

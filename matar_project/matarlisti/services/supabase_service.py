@@ -180,7 +180,7 @@ def get_matarlisti():
 
 def get_stadir(start=0, amount=20):
     '''
-    Gets places 
+    Gets places according to start and amount
     '''
     supabase = get_supabase_client()
     response = (
