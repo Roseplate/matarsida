@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
+from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_visits, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
@@ -18,8 +18,12 @@ def matarlisti(request, start=0, amount=20):
     return render(request, 'index.html', {'stadir': stadir})
 
 def history(request):
-    stadir = get_stadir(0, 20)
-    return render(request, "history.html", {'stadir': stadir})
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return render(request, 'profile.html')
+
+    visits = get_visits(user_id)
+    return render(request, "history.html", {'stadir': visits})
 
 def profile(request):
     user_id = request.session.get('user_id')

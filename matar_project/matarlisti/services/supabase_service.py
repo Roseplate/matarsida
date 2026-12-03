@@ -206,3 +206,18 @@ def get_stad(stad_id):
         .execute()
     )
     return response.data
+
+def get_visits(user_id, start=0, amount=20):
+    '''
+    Fetches all visits belonging to a user according to start and amount
+    '''
+    supabase = get_supabase_client()
+    response = (
+        supabase.table('visits')
+        .select('matarsidur(*)')
+        .eq('user', user_id)
+        .gte('id', start)
+        .lt('id', start+amount)
+        .execute()
+    )
+    return list(map(lambda x: x["matarsidur"], response.data))
