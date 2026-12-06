@@ -1,62 +1,65 @@
 {% include "partials/head.html" with title="Register" %}
 <body>
-<main>
-    <h1>Create account</h1>
+       {% include "partials/header.html" %}
+<main class="flex min-h-screen items-center justify-center p-4">
 
-    <form method="post" hx-post="{% url 'register' %}" hx-target="#result"
-          hx-on::after-request="if (this.querySelector('#result .bg-green-100')) this.reset()">
-        {% csrf_token %}
-        <input name="firstname" placeholder="First name" required>
+    <div class="w-full max-w-sm rounded-xl bg-white p-8">
 
-        <br>
+        <h1 class="mb-6 text-center text-lg font-semibold text-black">Create account</h1>
 
-        <input name="lastname" placeholder="Last name" required>
-        
-        <br>
+        <form method="post" hx-post="{% url 'register' %}" hx-target="#result"
+              hx-on::after-request="if (this.querySelector('#result .bg-green-100')) this.reset()"
+              class="flex flex-col gap-3 text-sm">
+            {% csrf_token %}
 
-        <input name="username" placeholder="Username" required autocomplete="username"
-               hx-get="{% url 'check_username' %}" hx-trigger="keyup changed delay:400ms"
-               hx-target="#username-status">
+            <input name="firstname" placeholder="First name" required
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
 
-        <br>
+            <input name="lastname" placeholder="Last name" required
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
 
-        <div id="username-status" class="text-sm"></div>
-        <input type="password" name="password" placeholder="Password" required
-               autocomplete="new-password">
+            <input name="username" placeholder="Username" required autocomplete="username"
+                   hx-get="{% url 'check_username' %}" hx-trigger="keyup changed delay:400ms"
+                   hx-target="#username-status"
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
+            <div id="username-status" class="text-xs"></div>
 
-        <br>
+            <input type="password" name="password" placeholder="Password" required
+                   autocomplete="new-password"
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
 
-        <input type="password" name="password2" placeholder="Repeat password" required
-               autocomplete="new-password">
+            <input type="password" name="password2" placeholder="Repeat password" required
+                   autocomplete="new-password"
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
 
-        <br>
+            <textarea name="bio" placeholder="Bio" rows="2"
+                      class="resize-none border-b border-gray-300 py-2 outline-none focus:border-red-800"></textarea>
 
-        <textarea name="bio" placeholder="This is my cool bio!">
-        
-        <br>
+            <input type="tel" name="phone" placeholder="Phone (123-4567)" maxlength="8"
+                   inputmode="numeric" pattern="\d{3}-\d{4}"
+                   oninput="let d = this.value.replace(/\D/g, '').slice(0, 7);
+                       this.value = d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;"
+                   hx-get="{% url 'check_telnum' %}" hx-trigger="keyup changed delay:400ms"
+                   hx-target="#telnum-status"
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
+            <div id="telnum-status" class="text-xs"></div>
 
-        <input type="tel" name="phone" placeholder="123-4567" maxlength="8"
-            inputmode="numeric" pattern="\d{3}-\d{4}"
-            oninput="let d = this.value.replace(/\D/g, '').slice(0, 7);
-                this.value = d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;"
-                hx-get="{% url 'check_telnum' %}" hx-trigger="keyup changed delay:400ms"
-                hx-target="#telnum-status">
-        
-        
-               
-        <div id="telnum-status" class="text-sm"></div>
+            <input type="email" name="email" placeholder="Email" autocomplete="email"
+                   hx-get="{% url 'check_email' %}" hx-trigger="keyup changed delay:400ms"
+                   hx-target="#email-status"
+                   class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
+            <div id="email-status" class="text-xs"></div>
 
-        <input type="email" name="email" placeholder="Email" autocomplete="email"
-                    hx-get="{% url 'check_email' %}" hx-trigger="keyup changed delay:400ms"
-                    hx-target="#email-status">
-    
-        <div id="email-status" class="text-sm"></div>
+            <button class="mt-4 rounded-lg bg-red-800 py-2 font-semibold text-white">Create account</button>
+            <div id="result"></div>
+        </form>
 
-        <button>Create account</button>
-        <div id="result"></div>
-    </form>
-
-    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+        <p class="mt-6 text-center text-xs text-gray-500">
+            Already have an account?
+            <a href="{% url 'login' %}" class="text-red-800 hover:underline">Log in</a>
+        </p>
+    </div>
 </main>
+       {% include "partials/footer.html" %}
 </body>
 </html>
