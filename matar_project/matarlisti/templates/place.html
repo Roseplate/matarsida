@@ -12,6 +12,11 @@
         <article>
             <h1 class="text-xl font-bold">About</h1>
             <p>{{ stadur.description }}</p>
+            {% if stadur.categories %}
+                <p class="mt-1 text-sm uppercase tracking-wide text-red-800">
+                    {% for c in stadur.categories %}{{ c }}{% if not forloop.last %} · {% endif %}{% endfor %}
+                </p>
+            {% endif %}
         </article>
     </div>
     </main>

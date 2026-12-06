@@ -2,13 +2,50 @@
 <body class="p-4 bg-orange-50 text-stone-900">
     {% include "partials/header.html" %}
     <main class="p-4">
-        <p class="text-3xl font-bold text-center">Places</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 p-4">
+        <div class="flex items-center justify-between">
+            <p class="text-3xl font-bold">Places</p>
+            {% if request.session.user_id %}
+                <a href="{% url 'new_place' %}" class="rounded-lg bg-red-800 px-4 py-2 text-white hover:bg-red-900">+ Add place</a>
+            {% endif %}
+        </div>
+        <div id="places" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 p-4">
             {% for stadur in stadir %}
                 {% include "partials/place_component.html" with stadur=stadur %}
+            {% empty %}
+                <p class="col-span-full text-center text-stone-600">No places match that filter.</p>
             {% endfor %}
         </div>
     </main>
+
+    <details class="group fixed bottom-20 left-4 z-50">
+        <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg bg-red-800 px-4 py-2 text-white
+                        [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-red-800">
+            Filter
+            <span class="transition-transform group-open:rotate-180">^</span>
+        </summary>
+
+        <form hx-get="{% url 'matarlisti' %}"
+              hx-trigger="change"
+              hx-target="#places"
+              hx-select="#places"
+              hx-swap="outerHTML"
+              hx-push-url="true"
+              class="absolute bottom-full left-0 mb-2 flex w-48 flex-col gap-1 rounded-lg border-2 border-stone-200 bg-white p-2 shadow-lg">
+            <label class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-orange-100">
+                <input type="radio" name="category" value="" class="accent-red-800"
+                       {% if not selected %}checked{% endif %}>
+                All
+            </label>
+            {% for key, label in categories.items %}
+                <label class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-orange-100">
+                    <input type="radio" name="category" value="{{ key }}" class="accent-red-800"
+                           {% if key == selected %}checked{% endif %}>
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </form>
+    </details>
+
     {% include "partials/footer.html" %}
 </body>
 </html>

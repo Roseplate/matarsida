@@ -1,7 +1,7 @@
 from supabase import create_client, Client
 from django.conf import settings
 import os
-import time
+import time, json
 from django.contrib.auth.hashers import make_password, check_password
 
 def get_supabase_client() -> Client:
@@ -179,18 +179,28 @@ def get_matarlisti():
 
     return restaurants
 
-def get_stadir(start=0, amount=20):
+'''
+# THE WHOLE INDEX FILE FILTERING SYSTEM 
+'''
+CATEGORIES = {
+    'sweets': 'Sweets',
+    'restaurant': 'Restaurant',
+    'takeaway': "Takeaway",
+}
+
+def get_stadir(start=0, amount=20, category=None):
     '''
-    Gets places 
+    Gets places and if category is given it only shows places whose categories in the json list is
     '''
     supabase = get_supabase_client()
-    response = (
+    query = (
         supabase.table('matarsidur')
         .select('*')
-        .gte('id', start)
-        .lt('id', start+amount)
-        .execute()
+        .order('id')
     )
+    if category:
+        query = query.contains('categories', json.dumps([category]))
+    response = query.range(start, start + amount -1).execute()
     return response.data
 
 def get_stad(stad_id):
@@ -207,3 +217,17 @@ def get_stad(stad_id):
         .execute()
     )
     return response.data
+
+def create_stad(name, description, categories, image=None):
+    supabase = get_supabase_client()
+    response = supabase.table('matarsidur').insert({
+        'name': name,
+        'description': description,
+        'categories': categories,
+        'img': '',
+    }).execute()
+    stadur = response.data[0]
+
+    if image:
+        stadur['img'] = upload_matarsidur_image(stadur['id'], image)
+    return stadur

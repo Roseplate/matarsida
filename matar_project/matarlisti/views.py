@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
+from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email, CATEGORIES, create_stad
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
@@ -14,8 +14,15 @@ def default(request):
     return redirect("matarlisti")
 
 def matarlisti(request, start=0, amount=20):
-    stadir = get_stadir(start, amount)
-    return render(request, 'index.html', {'stadir': stadir})
+    category = request.GET.get('category', '')
+    if category not in CATEGORIES:
+        category = '' # will show everything in matarsidur table
+    stadir = get_stadir(start, amount, category)
+    return render(request, 'index.html',{
+        'stadir': stadir,
+        'categories': CATEGORIES,
+        'selected': category,
+    })
 
 def history(request):
     return render(request, "history.html")
@@ -41,6 +48,47 @@ def place_detail(request, stad_id):
     if not results:
         return HttpResponse("Place not found", status=404)
     return render(request, 'place.html', {'stadur': results[0]})
+
+def new_place(request):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        if request.headers.get('HX-Request'):
+            response = HttpResponse()
+            response["HX-Redirect"] = reverse('login')
+            return response
+        return redirect('login')
+
+    if request.method != "POST":
+        return render(request, 'new_place.html', {'categories': CATEGORIES})
+
+    name = request.POST.get('name', '').strip()
+    description = request.POST.get('description', '').strip()
+    categories = request.POST.getlist('categories')
+    image = request.FILES.get('image')
+
+    errors = []
+    if not name:
+        errors.append("Name is required.")
+    if not description:
+        errors.append("Description is required.")
+    if not categories:
+        errors.append("Pick at least one category.")
+    elif any(c not in CATEGORIES for c in categories):
+        errors.append("Unknown category.")
+    if image:
+        if not image.content_type.startswith('image/'):
+            errors.append("The file must be an image.")
+        elif image.size > 5 * 1024 * 1024:
+            errors.append("Image can be at most 5 MB.")
+
+    if errors:
+        return render(request, "partials/form_message.html", {"errors": errors})
+
+    stadur = create_stad(name, description, categories, image)
+
+    response = HttpResponse()
+    response["HX-Redirect"] = reverse('place_detail', args=[stadur['id']])
+    return response
   
 # Login Stuff
 def login(request):
