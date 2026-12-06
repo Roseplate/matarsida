@@ -20,6 +20,9 @@ def matarlisti(request, start=0, amount=20):
 def history(request):
     return render(request, "history.html")
 
+def map_view(request):
+    return render(request, "map.html")
+
 def profile(request):
     user_id = request.session.get('user_id')
     if not user_id:
