@@ -47,7 +47,7 @@ def login(request):
     if request.method != "POST":
         return render(request, "login.html")
     
-    user = auth_user(request.POST.get('username', '').strip(),
+    user = auth_user(request.POST.get('username', '').strip().lower(),
                      request.POST.get('password', ''))
 
     if user is None:
@@ -75,7 +75,7 @@ def register(request):
 
     firstname = request.POST.get("firstname", "").strip()
     lastname = request.POST.get("lastname", "").strip()
-    username = request.POST.get("username", "").strip()
+    username = request.POST.get("username", "").strip().lower()
     password = request.POST.get("password", "")
     password2 = request.POST.get("password2", "")
     bio = request.POST.get("bio", "").strip()
@@ -199,7 +199,7 @@ def edit_profile_button(request):
     return render(request, 'partials/edit_profile_modal.html')
 
 def check_username(request):
-    username = request.GET.get('username', "").strip()
+    username = request.GET.get('username', "").strip().lower()
     if not username:
         return HttpResponse("")
     if get_user_by_username(username):
