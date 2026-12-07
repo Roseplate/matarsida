@@ -4,14 +4,6 @@
         <div class="mx-auto w-full max-w-md rounded-lg border-2 border-stone-200 bg-white p-6 sm:p-8">
             <h1 class="mb-6 text-2xl font-bold text-stone-900">Login</h1>
 
-        {% if request.session.username %}
-            <p>Currently logged in as <strong>{{ request.session.username }}</strong>.</p>
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button class="font-semibold text-red-800 underline underline-offset-2">Log out</button>
-            </form>
-        {% endif %}
-
         <form method="post" hx-post="{% url 'login' %}" hx-target="#result" class="flex flex-col gap-3">
             {% csrf_token %}
             <input name="username" placeholder="Username" required autocomplete="username"
@@ -30,6 +22,7 @@
         <p class="mt-5 text-sm text-stone-600">
             No account? <a class="font-semibold text-red-800 underline underline-offset-2 hover:text-red-900" href="{% url 'register' %}">Create one</a>
         </p>
+        </div>
     </main>
 </body>
 </html>
