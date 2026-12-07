@@ -12,14 +12,29 @@
     <div class="z-10 rounded-xl bg-white p-6">
 
         <!-- Setja Dót Hér -->
-        <div class="px-6 py-4 text-sm text-gray-600">
-            <!-- Allt það fancy design og takkar sem hægt er að setja -->
-            <!-- Eyðið mynd þegar þið vinnið í þessu. -->
-            <img src="https://static2.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/26/6d/wyPejqx6ODVBAL.gif" alt="">
+        <div class="flex flex-col items-center gap-2 px-6 py-4 text-sm text-gray-600">
+                <!-- Allt það fancy design og takkar sem hægt er að setja -->
+                
+            {% if request.session.user_id %}
+            <!-- Setja allt hér basically ekki í else nema ef það er maps eða eitthvað :P -->
+                <p class="text-black px-4 py-2">Currently logged in as <strong>{{ request.session.username }}</strong>.</p>
+                <a href="{% url 'profile' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Profile</a>
+                <a href="{% url 'history' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">History</a>
+                <a href="{% url 'friends' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Friends</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Login</a>
+
+                <a href="{% url 'register' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Register</a>
+            {% endif %}
+                
             Stuff TBA
         </div>
 
-        <div class="bg-red-800 p-2 text-white items-center rounded-lg" hx-target="closest .modal" hx-get="{% url "remove" %}" hx-swap="delete">
+        <div class="bg-red-800 p-2 text-white items-center rounded-lg font-bold text-white" hx-target="closest .modal" hx-get="{% url "remove" %}" hx-swap="delete">
             <button >Close</button>
         </div>
 
