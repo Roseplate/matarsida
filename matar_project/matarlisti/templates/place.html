@@ -16,6 +16,11 @@
                 <p class="mt-1 text-sm uppercase tracking-wide text-red-800">
                     {% for c in stadur.categories %}{{ c }}{% if not forloop.last %} · {% endif %}{% endfor %}
                 </p>
+            {% if stadur.owner_user %}
+                <p class="mt-2 text-sm text-stone-600">
+                    Added by {{ stadur.owner_user.firstname }} {{ stadur.owner_user.lastname }} (@{{ stadur.owner_user.username }})
+                </p>
+            {% endif %}
             {% endif %}
         </article>
     </div>

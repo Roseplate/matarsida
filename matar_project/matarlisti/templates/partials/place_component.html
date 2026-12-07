@@ -2,10 +2,13 @@
     <h2 class="text-lg font-bold">{{ stadur.name }}</h2>
     {% if stadur.categories %}
         <p class="mt-1 text-sm uppercase tracking-wide text-red-800">
-            {% for c in stadur.categories %}{{ c }}{% if not forloop.last %} · {% endif %}{% endfor %}
+            {% for c in stadur.categories %}
+                {{ c }}
+                {% if not forloop.last %} · {% endif %}
+            {% endfor %}
+            {% endif %}
+            <p class="mt-2">{{ stadur.description }}</p>
         </p>
-    {% endif %}
-    <p class="mt-2">{{ stadur.description }}</p>
     {% if stadur.img %}
         <img class="mt-2 h-40 w-full rounded object-cover" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
     {% endif %}

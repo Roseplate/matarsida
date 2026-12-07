@@ -1,7 +1,6 @@
 from supabase import create_client, Client
 from django.conf import settings
-import os
-import time, json
+import time, json, os
 from django.contrib.auth.hashers import make_password, check_password
 
 def get_supabase_client() -> Client:
@@ -203,6 +202,8 @@ def get_stadir(start=0, amount=20, category=None):
     response = query.range(start, start + amount -1).execute()
     return response.data
 
+STAD_SELECT = '*, owner_user:users!owner(id, username, firstname, lastname)'
+
 def get_stad(stad_id):
     '''
     Fetches a single restaurant based on id. Takes one argument which is the id.
@@ -212,19 +213,20 @@ def get_stad(stad_id):
     supabase = get_supabase_client()
     response = (
         supabase.table('matarsidur')
-        .select('*')
+        .select(STAD_SELECT)
         .eq('id', stad_id)
         .execute()
     )
     return response.data
 
-def create_stad(name, description, categories, image=None):
+def create_stad(name, description, categories, owner_id, image=None):
     supabase = get_supabase_client()
     response = supabase.table('matarsidur').insert({
         'name': name,
         'description': description,
         'categories': categories,
         'img': '',
+        'owner': owner_id,
     }).execute()
     stadur = response.data[0]
 

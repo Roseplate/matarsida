@@ -84,7 +84,7 @@ def new_place(request):
     if errors:
         return render(request, "partials/form_message.html", {"errors": errors})
 
-    stadur = create_stad(name, description, categories, image)
+    stadur = create_stad(name, description, categories, user_id, image)
 
     response = HttpResponse()
     response["HX-Redirect"] = reverse('place_detail', args=[stadur['id']])
