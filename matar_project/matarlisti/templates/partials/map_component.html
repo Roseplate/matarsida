@@ -1,0 +1,31 @@
+<div
+    id="place-map"
+    class="isolate h-72 w-full rounded-lg border border-stone-200"
+    data-latitude="{{ latitude }}"
+    data-longitude="{{ longitude }}"
+    data-place-name="{{ name }}"
+    role="application"
+    aria-label="Map showing {{ name }}">
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const mapElement = document.getElementById("place-map");
+    const latitude = Number(mapElement.dataset.latitude);
+    const longitude = Number(mapElement.dataset.longitude);
+
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        throw new Error("The place map requires valid latitude and longitude.");
+    }
+
+    const map = L.map(mapElement).setView([latitude, longitude], 14);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        referrerPolicy: "strict-origin-when-cross-origin",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    L.marker([latitude, longitude])
+        .addTo(map)
+        .bindPopup(mapElement.dataset.placeName);
+</script>
