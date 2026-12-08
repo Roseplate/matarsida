@@ -20,7 +20,7 @@ def matarlisti(request, start=0, amount=20):
 def history(request):
     user_id = request.session.get('user_id')
     if not user_id:
-        return render(request, 'profile.html')
+        return redirect('login')
 
     visits = get_visits(user_id)
     return render(request, "history.html", {'stadir': visits})
