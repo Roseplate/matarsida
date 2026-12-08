@@ -20,6 +20,9 @@ def matarlisti(request, start=0, amount=20):
 def history(request):
     return render(request, "history.html")
 
+def map_view(request):
+    return render(request, "map.html", {"stadir": get_matarlisti()})
+
 def profile(request):
     user_id = request.session.get('user_id')
     if not user_id:
@@ -41,7 +44,7 @@ def place_detail(request, stad_id):
     if not results:
         return HttpResponse("Place not found", status=404)
     return render(request, 'place.html', {'stadur': results[0]})
-  
+
 # Login Stuff
 def login(request):
     if request.method != "POST":

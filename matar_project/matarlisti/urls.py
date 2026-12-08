@@ -13,6 +13,8 @@ urlpatterns = [
     path('profile/', views.profile, name="profile"),
 
     path('history/', views.history, name="history"),
+
+    path('map/', views.map_view, name="map"),
   
     path('friends/', views.friends, name="friends"),
 
