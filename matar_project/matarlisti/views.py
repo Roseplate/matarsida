@@ -25,6 +25,9 @@ def history(request):
     visits = get_visits(user_id)
     return render(request, "history.html", {'stadir': visits})
 
+def map_view(request):
+    return render(request, "map.html", {"stadir": get_matarlisti()})
+
 def profile(request):
     user_id = request.session.get('user_id')
     if not user_id:
@@ -47,13 +50,13 @@ def place(request, stad_id):
     if not results:
         return HttpResponse("Place not found", status=404)
     return render(request, 'place.html', {'stadur': results[0]})
-  
+
 # Login Stuff
 def login(request):
     if request.method != "POST":
         return render(request, "login.html")
     
-    user = auth_user(request.POST.get('username', '').strip(),
+    user = auth_user(request.POST.get('username', '').strip().lower(),
                      request.POST.get('password', ''))
 
     if user is None:
@@ -64,7 +67,7 @@ def login(request):
     request.session['user_id'] = user['id']
     request.session['username'] = user['username']
     response = HttpResponse()
-    response["HX-Redirect"] = reverse("login")
+    response["HX-Redirect"] = reverse("matarlisti")
     return response
 
 @require_POST
@@ -81,7 +84,7 @@ def register(request):
 
     firstname = request.POST.get("firstname", "").strip()
     lastname = request.POST.get("lastname", "").strip()
-    username = request.POST.get("username", "").strip()
+    username = request.POST.get("username", "").strip().lower()
     password = request.POST.get("password", "")
     password2 = request.POST.get("password2", "")
     bio = request.POST.get("bio", "").strip()
@@ -205,7 +208,7 @@ def edit_profile_button(request):
     return render(request, 'partials/edit_profile_modal.html')
 
 def check_username(request):
-    username = request.GET.get('username', "").strip()
+    username = request.GET.get('username', "").strip().lower()
     if not username:
         return HttpResponse("")
     if get_user_by_username(username):

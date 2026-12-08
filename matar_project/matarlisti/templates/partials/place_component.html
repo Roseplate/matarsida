@@ -2,6 +2,8 @@
     <h2 class="text-lg font-bold">{{ stadur.name }}</h2>
     <p class="mt-2">{{ stadur.description }}</p>
     {% if stadur.img %}
-        <img class="mt-2 h-40 w-full rounded object-cover" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
+        <img class="mb-3 w-full aspect-[16/10] rounded object-cover" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
     {% endif %}
+    <h2 class="text-lg font-bold">{{ stadur.name }}</h2>
+    <p class="mt-1 text-stone-600">{{ stadur.description }}</p>
 </a>

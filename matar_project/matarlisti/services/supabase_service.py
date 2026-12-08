@@ -12,7 +12,7 @@ def get_user_by_username(username):
     response = (
         supabase.table('users')
         .select('id, firstname, lastname, username, password')
-        .eq('username', username)
+        .eq('username', username.lower())
         .limit(1)
         .execute()
     )

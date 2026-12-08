@@ -1,62 +1,65 @@
 {% include "partials/head.html" with title="Register" %}
-<body>
-<main>
-    <h1>Create account</h1>
+<body class="min-h-screen bg-orange-50 px-4 py-8 text-stone-900">
+{% include "partials/header.html" %}
+       <main class="mx-auto w-full max-w-md rounded-lg border-2 border-stone-200 bg-white p-6 sm:p-8">
+       <h1 class="mb-6 text-2xl font-bold text-red-800">Create account</h1>
 
-    <form method="post" hx-post="{% url 'register' %}" hx-target="#result"
-          hx-on::after-request="if (this.querySelector('#result .bg-green-100')) this.reset()">
-        {% csrf_token %}
-        <input name="firstname" placeholder="First name" required>
+       <form method="post" hx-post="{% url 'register' %}" hx-target="#result"
+              hx-on::after-request="if (this.querySelector('#result .bg-green-100')) this.reset()"
+              class="flex flex-col gap-3">
+              {% csrf_token %}
 
-        <br>
+              <input name="firstname" placeholder="First name" required
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <input name="lastname" placeholder="Last name" required>
-        
-        <br>
 
-        <input name="username" placeholder="Username" required autocomplete="username"
-               hx-get="{% url 'check_username' %}" hx-trigger="keyup changed delay:400ms"
-               hx-target="#username-status">
+              <input name="lastname" placeholder="Last name" required
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <br>
 
-        <div id="username-status" class="text-sm"></div>
-        <input type="password" name="password" placeholder="Password" required
-               autocomplete="new-password">
+              <input name="username" placeholder="Username" required autocomplete="username"
+                     hx-get="{% url 'check_username' %}" hx-trigger="keyup changed delay:400ms"
+                     hx-target="#username-status"
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <br>
 
-        <input type="password" name="password2" placeholder="Repeat password" required
-               autocomplete="new-password">
+              <div id="username-status" class="text-sm empty:hidden"></div>
+              <input type="password" name="password" placeholder="Password" required
+                     autocomplete="new-password"
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <br>
 
-        <textarea name="bio" placeholder="This is my cool bio!">
-        
-        <br>
+              <input type="password" name="password2" placeholder="Repeat password" required
+                     autocomplete="new-password"
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <input type="tel" name="phone" placeholder="123-4567" maxlength="8"
-            inputmode="numeric" pattern="\d{3}-\d{4}"
-            oninput="let d = this.value.replace(/\D/g, '').slice(0, 7);
-                this.value = d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;"
-                hx-get="{% url 'check_telnum' %}" hx-trigger="keyup changed delay:400ms"
-                hx-target="#telnum-status">
-        
-        
-               
-        <div id="telnum-status" class="text-sm"></div>
 
-        <input type="email" name="email" placeholder="Email" autocomplete="email"
-                    hx-get="{% url 'check_email' %}" hx-trigger="keyup changed delay:400ms"
-                    hx-target="#email-status">
-    
-        <div id="email-status" class="text-sm"></div>
+                     <input type="tel" name="phone" placeholder="123-4567" maxlength="8"
+              inputmode="numeric" pattern="\d{3}-\d{4}"
+              oninput="let d = this.value.replace(/\D/g, '').slice(0, 7);
+                     this.value = d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;"
+                     hx-get="{% url 'check_telnum' %}" hx-trigger="keyup changed delay:400ms"
+                     hx-target="#telnum-status"
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
 
-        <button>Create account</button>
-        <div id="result"></div>
-    </form>
+              <div id="telnum-status" class="text-sm empty:hidden"></div>
 
-    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
-</main>
+              <input type="email" name="email" placeholder="Email" autocomplete="email"
+                     hx-get="{% url 'check_email' %}" hx-trigger="keyup changed delay:400ms"
+                     hx-target="#email-status"
+                     class="w-full rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800">
+
+              <div id="email-status" class="text-sm empty:hidden"></div>
+
+              <textarea name="bio" placeholder="This is my cool bio!"
+                     class="min-h-24 w-full resize-y rounded-lg border border-stone-400 px-3 py-2 focus:outline-2 focus:outline-red-800"></textarea>
+
+              <button class="w-full rounded-lg bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800">Create account</button>
+              <div id="result" class="empty:hidden"></div>
+       </form>
+
+       <p class="mt-5 text-sm text-stone-600">Already have an account? <a href="{% url 'login' %}" class="font-semibold text-red-800 underline underline-offset-2 hover:text-red-900">Log in</a></p>
+       </main>
+       {% include "partials/footer.html" %}
 </body>
 </html>
