@@ -1,30 +1,28 @@
 {% include "partials/head.html" with title="Login" %}
-<body>
-    {% include "partials/header.html" %}
-<main class="flex min-h-screen items-center justify-center p-4">
+<body class="min-h-screen bg-orange-50 text-stone-900">
+    <main class="px-4 pt-8 pb-28 sm:pt-12">
+        <div class="mx-auto w-full max-w-md rounded-lg border-2 border-stone-200 bg-white p-6 sm:p-8">
+            <h1 class="mb-6 text-2xl font-bold text-stone-900">Login</h1>
 
-    <div class="w-full max-w-sm rounded-xl bg-white p-8">
+        <form method="post" hx-post="{% url 'login' %}" hx-target="#result" class="flex flex-col gap-3">
+            {% csrf_token %}
+            <input name="username" placeholder="Username" required autocomplete="username"
+                    class="w-full rounded-lg border border-stone-400 px-3 py-2
+                    focus:outline-2 focus:outline-red-800">
+            <input type="password" name="password" placeholder="Password" required
+                autocomplete="current-password"
+                class="w-full rounded-lg border border-stone-400 px-3 py-2
+                        focus:outline-2 focus:outline-red-800">
+            <button class="w-full rounded-lg bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800">
+                Log in
+            </button>
+            <div id="result"></div>
+        </form>
 
-        <h1 class="mb-6 text-center text-lg font-semibold text-black">Log in</h1>
-    
-
-    <form method="post" hx-post="{% url 'login' %}" hx-target="#result" class="flex flex-col gap-3">
-        {% csrf_token %}
-        <input name="username" placeholder="Username" required autocomplete="username"
-                class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
-
-        <input type="password" name="password" placeholder="Password" required
-               autocomplete="current-password"
-            class="border-b border-gray-300 py-2 outline-none focus:border-red-800">
-        <button class="mt-4 rounded-lg bg-red-800 py-2 font-semibold text-white">Create account</button>
-        <div id="result"></div>
-    </form>
-
-    <p class="mt-6 text-center text-xs text-gray-500">
-            No account?
-            <a href="{% url 'register' %}" class="text-red-800 hover:underline">Register</a>
+        <p class="mt-5 text-sm text-stone-600">
+            No account? <a class="font-semibold text-red-800 underline underline-offset-2 hover:text-red-900" href="{% url 'register' %}">Create one</a>
         </p>
-</main>
-    {% include "partials/footer.html" %}
+        </div>
+    </main>
 </body>
 </html>
