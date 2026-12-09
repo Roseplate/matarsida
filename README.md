@@ -189,3 +189,19 @@ Gætir þurft að biðja/bíða eftir leyfi
 ├── README.md
 └── requirements.txt
 ```
+
+# Samantekt
+
+## Núverandi virkni
+
+- Notendur geta skráð sig inn, skráð sig út og búið til aðgang.
+- Innskráðir notendur geta skoðað og breytt prófílnum sínum og skipt um lykilorð.
+- Hægt er að skoða staði, upplýsingar um þá, myndir og staðsetningu á korti.
+- Innskráðir notendur geta skráð heimsóknir og skoðað heimsóknarsögu sína.
+
+## Næstu skref og ókláruð virkni
+
+1. **Vinatengsl:** Bæta við vinabeiðnum og birta aðeins vini notandans í stað þess að birta alla notendur.
+2. **Umsagnir og færslur:** Útfæra stofnun, birtingu og eyðingu umsagna eða færslna um staði.
+3. **Læk:** Leyfa notendum að líka við færslur eða umsagnir.
+4. **Staðir:** Bæta við virkni fyrir notendur til að stofna og breyta stöðum og myndum þeirra.
