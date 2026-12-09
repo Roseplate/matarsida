@@ -201,6 +201,9 @@ def get_stadir(start=0, amount=20, user_id=None, category=None):
     )
     if user_id:
         query = query.eq('visits.user', user_id)
+    else:
+        query = query.is_('visits.user', "null")
+
     if category:
         query = query.contains('categories', json.dumps([category]))
     response = query.gte('id', start).lt('id', start+amount).execute()

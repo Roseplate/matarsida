@@ -1,4 +1,6 @@
-{% include "partials/head.html" with title="Add place" %}
+{% extends "partials/base.html" %}
+{% block title %}New Place{% endblock %}
+{% block content %}
 <body class="p-4 bg-orange-50 text-stone-900">
     {% include "partials/header.html" %}
     <main class="p-4">
@@ -51,5 +53,4 @@
         </form>
     </main>
     {% include "partials/footer.html" %}
-</body>
-</html>
+{% endblock %}
