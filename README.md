@@ -104,28 +104,28 @@ Gætir þurft að biðja/bíða eftir leyfi
 
 # Images
 **Index** 
-<a href="./images/Vefforritun_index.png">
-    <img src="./images/Vefforritun_index.png" width="800" height="600"></img>
+<a href="./images/Vefforitun_index.png">
+    <img src="./images/Vefforitun_index.png" width="800" height="600"></img>
 </a>
 
 **Login** 
-<a href="./images/Vefforritun_login.png">
-    <img src="./images/Vefforritun_login.png" width="800" height="600"></img>
+<a href="./images/Vefforitun_login.png">
+    <img src="./images/Vefforitun_login.png" width="800" height="600"></img>
 </a>
 
 **Map** 
-<a href="./images/Vefforritun_map.png">
-    <img src="./images/Vefforritun_map.png" width="800" height="600"></img>
+<a href="./images/Vefforitun_map.png">
+    <img src="./images/Vefforitun_map.png" width="800" height="600"></img>
 </a>
 
 **Place** 
-<a href="./images/Vefforritun_place.png">
-    <img src="./images/Vefforritun_place.png" width="800" height="600"></img>
+<a href="./images/Vefforitun_place.png">
+    <img src="./images/Vefforitun_place.png" width="800" height="600"></img>
 </a>
 
 **Register** 
-<a href="./images/Vefforritun_register.png">
-    <img src="./images/Vefforritun_register.png" width="800" height="600"></img>
+<a href="./images/Vefforitun_register.png">
+    <img src="./images/Vefforitun_register.png" width="800" height="600"></img>
 </a>
 
 
