@@ -3,5 +3,13 @@
         <img class="mb-3 w-full aspect-[16/10] rounded object-cover" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
     {% endif %}
     <h2 class="text-lg font-bold">{{ stadur.name }}</h2>
+    {% if stadur.categories %}
+        <p class="mt-1 text-sm uppercase tracking-wide text-red-800">
+            {% for c in stadur.categories %}
+                {{ c }}
+                {% if not forloop.last %} · {% endif %}
+            {% endfor %}
+        </p>
+    {% endif %}
     <p class="mt-1 text-stone-600">{{ stadur.description|truncatechars:200 }}</p>
 </a>

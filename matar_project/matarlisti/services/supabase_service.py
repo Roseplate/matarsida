@@ -1,7 +1,6 @@
 from supabase import create_client, Client
 from django.conf import settings
-import os
-import time
+import time, json, os
 from django.contrib.auth.hashers import make_password, check_password
 
 def get_supabase_client() -> Client:
@@ -177,33 +176,40 @@ def get_matarlisti():
             restaurant['img'] = image_url
 
     return restaurants
+  
+'''
+# THE WHOLE INDEX FILE FILTERING SYSTEM 
+'''
+CATEGORIES = {
+    'sweets': 'Sweets',
+    'restaurant': 'Restaurant',
+    'takeaway': "Takeaway",
+}
 
-def get_stadir(start=0, amount=20, user_id=None):
+def get_stadir(start=0, amount=20, user_id=None, category=None):
     '''
-    Gets places according to start and amount
+    Gets places and if category is given it only shows places whose categories in the json list is
     '''
     supabase = get_supabase_client()
+    query = (
+        supabase.table('matarsidur')
+        .select('''
+        *,
+        visits(count)
+        ''')
+        .order('id')
+    )
     if user_id:
-        response = (
-                    supabase.table('matarsidur')
-                    .select('''
-                    *,
-                    visits(count)
-                    ''')
-                    .gte('id', start)
-                    .lt('id', start+amount)
-                    .eq('visits.user', user_id)
-                    .execute()
-                )
+        query = query.eq('visits.user', user_id)
     else:
-        response = (
-            supabase.table('matarsidur')
-            .select('*')
-            .gte('id', start)
-            .lt('id', start+amount)
-            .execute()
-        )
+        query = query.is_('visits.user', "null")
+
+    if category:
+        query = query.contains('categories', json.dumps([category]))
+    response = query.gte('id', start).lt('id', start+amount).execute()
     return response.data
+
+STAD_SELECT = '*, owner_user:users!owner(id, username, firstname, lastname)'
 
 def get_stad(stad_id):
     '''
@@ -214,12 +220,26 @@ def get_stad(stad_id):
     supabase = get_supabase_client()
     response = (
         supabase.table('matarsidur')
-        .select('*')
+        .select(STAD_SELECT)
         .eq('id', stad_id)
         .execute()
     )
     return response.data
 
+def create_stad(name, description, categories, owner_id, image=None):
+    supabase = get_supabase_client()
+    response = supabase.table('matarsidur').insert({
+        'name': name,
+        'description': description,
+        'categories': categories,
+        'img': '',
+        'owner': owner_id,
+    }).execute()
+    stadur = response.data[0]
+
+    if image:
+        stadur['img'] = upload_matarsidur_image(stadur['id'], image)
+    return stadur
 def get_user_visits(user_id, start=0, amount=20):
     '''
     Fetches all visits belonging to a user according to start and amount
