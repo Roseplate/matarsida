@@ -1,0 +1,11 @@
+<div
+class="mt-auto"
+hx-post="/htmx/visit-button/{{place}}" 
+hx-swap="outerHTML"
+hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <p class="mx-auto text-center">{% if visits %}{{visits}} visits{%else%}no visits{%endif%}</p>
+    <button 
+    class="block mx-auto rounded-lg bg-red-800 px-4 py-2 mt-2 font-bold text-white">
+    Visits: {{visits}}
+    </button>
+</div>

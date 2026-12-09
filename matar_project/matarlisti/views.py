@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_visits, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
+from .services.supabase_service import add_visit, get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_visits, get_user_place_visits, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
@@ -14,7 +14,8 @@ def default(request):
     return redirect("matarlisti")
 
 def matarlisti(request, start=0, amount=20):
-    stadir = get_stadir(start, amount)
+    user_id = request.session.get('user_id')
+    stadir = get_stadir(start, amount, user_id)
     return render(request, 'index.html', {'stadir': stadir})
 
 def history(request):
@@ -22,7 +23,8 @@ def history(request):
     if not user_id:
         return redirect('login')
 
-    visits = get_visits(user_id)
+    visits = get_user_visits(user_id)
+    visits.reverse()
     return render(request, "history.html", {'stadir': visits})
 
 def map_view(request):
@@ -207,6 +209,22 @@ def edit_password_button(request):
 def edit_profile_button(request):
     return render(request, 'partials/edit_profile_modal.html')
 
+def place_visit_button(request, place: int):
+    '''
+    On get it creates the button with post to visit places with the amount of visits if there's a user
+    On post it updates the number of visits and sends the updated button again
+    '''
+    user = request.session.get('user_id')
+
+    if not user:
+        return HttpResponse()
+    
+    if request.method == "POST":
+        add_visit(user, place)
+
+    visits = len(get_user_place_visits(user, place))
+    return render(request, "partials/visit_button.html", {"visits": visits, "place": place})
+    
 def check_username(request):
     username = request.GET.get('username', "").strip().lower()
     if not username:
