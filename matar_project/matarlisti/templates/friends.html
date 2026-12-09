@@ -1,10 +1,7 @@
 {% include "partials/head.html" %}
-<body class="p-4 bg-orange-50 text-stone-900">
-    <header class="bg-red-800 p-4 text-white flex justify-between items-center sticky rounded-lg">
-        <h1 class="font-bold text-center">Matarsíða</h1>
-        <p class="text-right">Menu</p>
-    </header>
-    <main class="mx-auto max-w-4xl px-4 pt-4 pb-28">
+<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
+    {% include "partials/header.html" %}
+    <main class="grow mx-auto max-w-4xl px-4 pt-4 pb-28">
         <h1 class="mb-4 text-left text-3xl font-bold">Friends</h1>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
             {% for friend in friends %}

@@ -8,7 +8,7 @@ urlpatterns = [
     path('matarlisti/', views.matarlisti, name='matarlisti'),
     path('matarlisti/<int:start>/', views.matarlisti),
     path('matarlisti/<int:start>/<int:amount>/', views.matarlisti),
-    path('restaurant/<int:stad_id>/', views.place_detail, name='place_detail'),
+    path('restaurant/<int:stad_id>/', views.place, name='place'),
 
     path('profile/', views.profile, name="profile"),
 
@@ -32,6 +32,8 @@ urlpatterns = [
 
     path('htmx/profile-edit-button', views.edit_profile_button, name="edit_profile_button"),
     path('htmx/password-change-button', views.edit_password_button, name="edit_password_button"),
+
+    path('htmx/visit-button/<int:place>', views.place_visit_button, name="visitbutton"),
 
     path('htmx/button/', views.menubutton, name="menubutton"),
     path('htmx/remove/', views.delete, name="remove"),
