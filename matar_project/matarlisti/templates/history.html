@@ -1,5 +1,6 @@
-{% include "partials/head.html" with title="History" %}
-<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
+{% extends "partials/base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
     {% include "partials/header.html" %}
     <main class="grow p-4">
         <h1 class="text-3xl font-bold text-center">Your History</h1>
@@ -10,5 +11,4 @@
         </div>
     </main>
     {% include "partials/footer.html" %}
-</body>
-</html>
+{% endblock %}

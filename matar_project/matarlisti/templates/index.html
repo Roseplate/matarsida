@@ -1,5 +1,6 @@
-{% include "partials/head.html" %}
-<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
+{% extends "partials/base.html" %}
+{% block title %}Matarsíða{% endblock %}
+{% block content %}
     {% include "partials/header.html" %}
     <main class="grow p-4">
         <h1 class="mb-4 text-3xl font-bold">Staðir</h1>
@@ -10,5 +11,4 @@
         </div>
     </main>
     {% include "partials/footer.html" %}
-</body>
-</html>
+{% endblock %}
