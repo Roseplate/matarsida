@@ -1,0 +1,23 @@
+{% load tailwind_cli %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" 
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Matarsíða{% endblock %}</title>
+    {% tailwind_css %}
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
+    {% block content %}
+        <p>
+            You are missing a content block, this means ya probably got two bodies or your thing's outside the body or missing, look up "django extends" for help
+        </p>
+    {% endblock %}
+</body>
+</html>

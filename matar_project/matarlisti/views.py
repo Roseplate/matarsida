@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.template import loader
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .services.supabase_service import get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email, CATEGORIES, create_stad
+from .services.supabase_service import get_users, get_users, get_matarlisti, get_stadir, get_stad, upload_matarsidur_image, create_user, get_user_by_username, auth_user, get_user_visits, get_user_place_visits, get_user_by_id, get_user_by_telnum, update_user, check_user_password, update_password, get_user_by_email, CATEGORIES, create_stad
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_POST
@@ -14,10 +14,11 @@ def default(request):
     return redirect("matarlisti")
 
 def matarlisti(request, start=0, amount=20):
+    user_id = request.session.get('user_id')
     category = request.GET.get('category', '')
     if category not in CATEGORIES:
         category = '' # will show everything in matarsidur table
-    stadir = get_stadir(start, amount, category)
+    stadir = get_stadir(start, amount, user_id, category)
     return render(request, 'index.html',{
         'stadir': stadir,
         'categories': CATEGORIES,
@@ -25,7 +26,16 @@ def matarlisti(request, start=0, amount=20):
     })
 
 def history(request):
-    return render(request, "history.html")
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return redirect('login')
+
+    visits = get_user_visits(user_id)
+    visits.reverse()
+    return render(request, "history.html", {'stadir': visits})
+
+def map_view(request):
+    return render(request, "map.html", {"stadir": get_matarlisti()})
 
 def profile(request):
     user_id = request.session.get('user_id')
@@ -40,10 +50,11 @@ def profile(request):
     return render(request, 'profile.html', {'user': user})
   
 def friends(request):
+    # TODO Friends + Fetching, sadly not everyone is your friend
     friends = get_users()
     return render(request, "friends.html", {'friends': friends})
 
-def place_detail(request, stad_id):
+def place(request, stad_id):
     results = get_stad(stad_id)
     if not results:
         return HttpResponse("Place not found", status=404)
@@ -87,7 +98,7 @@ def new_place(request):
     stadur = create_stad(name, description, categories, user_id, image)
 
     response = HttpResponse()
-    response["HX-Redirect"] = reverse('place_detail', args=[stadur['id']])
+    response["HX-Redirect"] = reverse('place', args=[stadur['id']])
     return response
   
 # Login Stuff
@@ -246,6 +257,22 @@ def edit_password_button(request):
 def edit_profile_button(request):
     return render(request, 'partials/edit_profile_modal.html')
 
+def place_visit_button(request, place: int):
+    '''
+    On get it creates the button with post to visit places with the amount of visits if there's a user
+    On post it updates the number of visits and sends the updated button again
+    '''
+    user = request.session.get('user_id')
+
+    if not user:
+        return HttpResponse()
+    
+    if request.method == "POST":
+        add_visit(user, place)
+
+    visits = len(get_user_place_visits(user, place))
+    return render(request, "partials/visit_button.html", {"visits": visits, "place": place})
+    
 def check_username(request):
     username = request.GET.get('username', "").strip().lower()
     if not username:

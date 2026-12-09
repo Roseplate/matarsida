@@ -21,6 +21,7 @@
                 <a href="{% url 'profile' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Profile</a>
                 <a href="{% url 'history' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">History</a>
                 <a href="{% url 'friends' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Friends</a>
+                <a href="{% url 'map' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Map</a>
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Log out</button>
@@ -29,6 +30,8 @@
                 <a href="{% url 'login' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Login</a>
 
                 <a href="{% url 'register' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Register</a>
+
+                <a href="{% url 'map' %}" class="rounded-lg bg-red-800 px-4 py-2 font-bold text-white">Map</a>
             {% endif %}
                 
             Stuff TBA

@@ -1,7 +1,8 @@
-{% include "partials/head.html" %}
-<body class="p-4 bg-orange-50 text-stone-900">
+{% extends "partials/base.html" %}
+{% block title %}Matarsíða{% endblock %}
+{% block content %}
     {% include "partials/header.html" %}
-    <main class="p-4">
+    <main class="grow p-4">
         <div class="flex items-center justify-between">
             <p class="text-3xl font-bold">Places</p>
             {% if request.session.user_id %}
@@ -47,5 +48,4 @@
     </details>
 
     {% include "partials/footer.html" %}
-</body>
-</html>
+{% endblock %}

@@ -6,7 +6,6 @@ from django.contrib.auth.hashers import make_password, check_password
 def get_supabase_client() -> Client:
     return create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
-
 def get_user_by_username(username):
     supabase = get_supabase_client()
     response = (
@@ -177,7 +176,7 @@ def get_matarlisti():
             restaurant['img'] = image_url
 
     return restaurants
-
+  
 '''
 # THE WHOLE INDEX FILE FILTERING SYSTEM 
 '''
@@ -187,19 +186,24 @@ CATEGORIES = {
     'takeaway': "Takeaway",
 }
 
-def get_stadir(start=0, amount=20, category=None):
+def get_stadir(start=0, amount=20, user_id=None, category=None):
     '''
     Gets places and if category is given it only shows places whose categories in the json list is
     '''
     supabase = get_supabase_client()
     query = (
         supabase.table('matarsidur')
-        .select('*')
+        .select('''
+        *,
+        visits(count)
+        ''')
         .order('id')
     )
+    if user_id:
+        query = query.eq('visits.user', user_id)
     if category:
         query = query.contains('categories', json.dumps([category]))
-    response = query.range(start, start + amount -1).execute()
+    response = query.gte('id', start).lt('id', start+amount).execute()
     return response.data
 
 STAD_SELECT = '*, owner_user:users!owner(id, username, firstname, lastname)'
@@ -233,3 +237,37 @@ def create_stad(name, description, categories, owner_id, image=None):
     if image:
         stadur['img'] = upload_matarsidur_image(stadur['id'], image)
     return stadur
+def get_user_visits(user_id, start=0, amount=20):
+    '''
+    Fetches all visits belonging to a user according to start and amount
+    '''
+    supabase = get_supabase_client()
+    response = (
+        supabase.table('visits')
+        .select('matarsidur(*)')
+        .eq('user', user_id)
+        .gte('id', start)
+        .lt('id', start+amount)
+        .execute()
+    )
+    return list(map(lambda x: x["matarsidur"], response.data))
+
+def get_user_place_visits(user, place):
+    supabase = get_supabase_client()
+    response = (
+        supabase.table('visits')
+        .select('*')
+        .eq('user', user)
+        .eq('place', place)
+        .execute()
+    )
+    return response.data
+
+def add_visit(user, place):
+    supabase = get_supabase_client()
+    response = supabase.table('visits').insert({
+        'user': user,
+        'place': place,
+    }).execute()
+    print(response)
+    return response.data[0]
