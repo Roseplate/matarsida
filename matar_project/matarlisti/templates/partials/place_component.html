@@ -1,7 +1,7 @@
-<a href="{% url 'place_detail' stadur.id %}" class="block rounded-lg border-2 border-stone-200 bg-white p-4 text-inherit no-underline hover:border-red-800 focus:outline-2 focus:outline-red-800">
+<a href="{% url 'place' stadur.id %}" class="block rounded-lg border-2 {% if visits or stadur.visits and stadur.visits.0.count %}border-green-300 hover:border-teal-600 focus:outline-teal-600{% else %}border-red-300 hover:border-red-800 focus:outline-red-800{% endif %} bg-white p-4 text-inherit no-underline focus:outline-2">
     {% if stadur.img %}
         <img class="mb-3 w-full aspect-[16/10] rounded object-cover" src="{{ stadur.img }}" alt="{{ stadur.name }}"/>
     {% endif %}
     <h2 class="text-lg font-bold">{{ stadur.name }}</h2>
-    <p class="mt-1 text-stone-600">{{ stadur.description }}</p>
+    <p class="mt-1 text-stone-600">{{ stadur.description|truncatechars:200 }}</p>
 </a>

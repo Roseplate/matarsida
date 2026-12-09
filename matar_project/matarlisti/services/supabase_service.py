@@ -7,7 +7,6 @@ from django.contrib.auth.hashers import make_password, check_password
 def get_supabase_client() -> Client:
     return create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
-
 def get_user_by_username(username):
     supabase = get_supabase_client()
     response = (
@@ -179,18 +178,31 @@ def get_matarlisti():
 
     return restaurants
 
-def get_stadir(start=0, amount=20):
+def get_stadir(start=0, amount=20, user_id=None):
     '''
-    Gets places 
+    Gets places according to start and amount
     '''
     supabase = get_supabase_client()
-    response = (
-        supabase.table('matarsidur')
-        .select('*')
-        .gte('id', start)
-        .lt('id', start+amount)
-        .execute()
-    )
+    if user_id:
+        response = (
+                    supabase.table('matarsidur')
+                    .select('''
+                    *,
+                    visits(count)
+                    ''')
+                    .gte('id', start)
+                    .lt('id', start+amount)
+                    .eq('visits.user', user_id)
+                    .execute()
+                )
+    else:
+        response = (
+            supabase.table('matarsidur')
+            .select('*')
+            .gte('id', start)
+            .lt('id', start+amount)
+            .execute()
+        )
     return response.data
 
 def get_stad(stad_id):
@@ -207,3 +219,38 @@ def get_stad(stad_id):
         .execute()
     )
     return response.data
+
+def get_user_visits(user_id, start=0, amount=20):
+    '''
+    Fetches all visits belonging to a user according to start and amount
+    '''
+    supabase = get_supabase_client()
+    response = (
+        supabase.table('visits')
+        .select('matarsidur(*)')
+        .eq('user', user_id)
+        .gte('id', start)
+        .lt('id', start+amount)
+        .execute()
+    )
+    return list(map(lambda x: x["matarsidur"], response.data))
+
+def get_user_place_visits(user, place):
+    supabase = get_supabase_client()
+    response = (
+        supabase.table('visits')
+        .select('*')
+        .eq('user', user)
+        .eq('place', place)
+        .execute()
+    )
+    return response.data
+
+def add_visit(user, place):
+    supabase = get_supabase_client()
+    response = supabase.table('visits').insert({
+        'user': user,
+        'place': place,
+    }).execute()
+    print(response)
+    return response.data[0]

@@ -1,9 +1,9 @@
 {% include "partials/head.html" %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<body class="p-4 bg-orange-50 text-stone-900">
+<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
     {% include "partials/header.html" %}
-    <main class="mx-auto max-w-5xl p-4 pb-28">
-        <article class="grid grid-cols-1 items-start gap-6 rounded-lg border-2 border-stone-200 bg-white p-4 lg:grid-cols-2">
+    <main class="grow mx-auto max-w-5xl p-4 pb-4">
+        <article class="grid grid-cols-1 items-start gap-6 rounded-lg border-2 border-stone-200 bg-white p-4 md:grid-cols-2">
 
             {% if stadur.img %}
                 <img class="h-72 w-full rounded-lg object-cover"
@@ -11,11 +11,20 @@
                     alt="{{ stadur.name }}">
             {% endif %}
 
-            <div class="{% if not stadur.img %}lg:col-span-2{% endif %}">
+            <div class="{% if not stadur.img %}md:col-span-2 {% endif %}h-full flex flex-col">
                 <h1 class="text-2xl font-bold">{{ stadur.name }}</h1>
-                <p class="mt-2 leading-relaxed text-stone-700">
+                <p class="mt-2 mb-2 leading-relaxed text-stone-700">
                     {{ stadur.description }}
                 </p>
+                <div
+                class="mt-auto"
+                hx-get="/htmx/visit-button/{{stadur.id}}"
+                hx-trigger="load"
+                hx-swap="outerHTML">
+                    <button class="block mx-auto rounded-lg bg-stone-300 px-4 py-2 mt-2 font-bold text-white">
+                        Visits: ?
+                    </button>
+                </div>
             </div>
         </article>
         {% if stadur.latitude != None and stadur.longitude != None %}
