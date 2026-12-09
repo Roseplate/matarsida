@@ -1,5 +1,6 @@
-{% include "partials/head.html" %}
-<body class="min-h-dvh flex flex-col p-4 bg-orange-50 text-stone-900">
+{% extends "partials/base.html" %}
+{% block title %}Friends{% endblock %}
+{% block content %}
     {% include "partials/header.html" %}
     <main class="grow mx-auto max-w-4xl px-4 pt-4">
         <h1 class="mb-4 text-left text-3xl font-bold">Friends</h1>
@@ -12,5 +13,4 @@
         </div>
     </main>
     {% include "partials/footer.html" %}
-</body>
-</html>
+{% endblock %}
