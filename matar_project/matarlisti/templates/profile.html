@@ -2,7 +2,7 @@
 {% block title %}My Profile{% endblock %}
 {% block content %}
     {% include "partials/header.html" %}
-    <div class="grow mx-auto mt-10 grid max-w-[900px] grid-cols-1 gap-6 p-5 md:grid-cols-[300px_1fr] min-h-screen w-full">
+    <div class="grow mx-auto mt-10 grid max-w-[900px] grid-cols-1 gap-6 p-5 md:grid-cols-[300px_1fr] w-full">
         <aside class="rounded-xl bg-white p-6">
             <div class="mx-auto mb-4 flex h-[120px] w-[120px] items-center justify-center rounded-full bg-red-200 text-[42px] font-bold text-stone-900">
                 {{ user.firstname|first|upper }}.{{ user.lastname|first|upper }}
