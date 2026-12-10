@@ -102,28 +102,38 @@ Gætir þurft að biðja/bíða eftir leyfi
 | text        | what was said in the post                |
 
 
+
+
+
+
 # Images
-**Index** 
+### **Database Image**
+<a href="./images/Database_Structure.png">
+    <img src="./images/Database_Structure.png" width="800 height="600></img>
+</a>
+
+### **Index** 
+
 <a href="./images/Vefforitun_index.png">
     <img src="./images/Vefforitun_index.png" width="800" height="600"></img>
 </a>
 
-**Login** 
+### **Login** 
 <a href="./images/Vefforitun_login.png">
     <img src="./images/Vefforitun_login.png" width="800" height="600"></img>
 </a>
 
-**Map** 
+### **Map** 
 <a href="./images/Vefforitun_map.png">
     <img src="./images/Vefforitun_map.png" width="800" height="600"></img>
 </a>
 
-**Place** 
+### **Place** 
 <a href="./images/Vefforitun_place.png">
     <img src="./images/Vefforitun_place.png" width="800" height="600"></img>
 </a>
 
-**Register** 
+### **Register** 
 <a href="./images/Vefforitun_register.png">
     <img src="./images/Vefforitun_register.png" width="800" height="600"></img>
 </a>
